@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#D6FF3C">
+    <meta name="theme-color" content="#0A090D">
     <meta name="format-detection" content="telephone=no">
     <title>Ochiq dars prezentatsiyasi — Data Analitika | INTERNO School</title>
     <meta name="description" content="INTERNO School Data Analytics ochiq darsi uchun interaktiv prezentatsiya. Python, SQL, Power BI. Bozor, dastur, ko'nikmalar va karyera imkoniyatlari.">
@@ -11,8 +11,7 @@
     <link rel="canonical" href="https://data.internoedu.uz/prezentatsiya/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.163.0/build/three.module.js"}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     :root{
@@ -506,6 +505,274 @@
         .reveal,.stg>*{transition-duration:.01ms!important}
         .slide{transition-duration:.1ms!important}
     }
+
+    /* =====================================================================
+       THEME: стиль главной internoedu.uz
+       ink / paper, Oswald + Manrope, лаймовый «скотч», фиолетовые теги
+       ===================================================================== */
+    :root{
+        --ink:#0A090D;--ink-2:#121117;--ink-3:#1A1820;
+        --paper:#EEE9E1;--paper-2:#F6F2EC;--cream:#F3EEE6;
+        --violet:#5B2BE0;--violet-deep:#24183F;
+        --lime:#D6F23B;--lime-dim:#C3DE2C;
+        --muted-d:#9C99A6;--muted-l:#5E5A55;
+        --line-d:rgba(255,255,255,.1);--line-l:rgba(10,9,13,.12);
+        --black:#0A090D;--dark:#0A090D;--card:#121117;--card-light:#1A1820;--white:#F3EEE6;
+        --text-muted:#9C99A6;--border:rgba(255,255,255,.1);
+        --radius:14px;--radius-lg:14px;--radius-xl:18px;
+        --font-display:'Oswald',sans-serif;--font-body:'Manrope',sans-serif;
+    }
+    ::selection{background:var(--lime);color:var(--ink)}
+    body{font-family:var(--font-body);background:var(--ink);color:var(--cream)}
+
+    /* --- рамка колоды: тёмная, как навбар сайта --- */
+    .deck{background:var(--ink)}
+    .deck-title{color:var(--muted-d);font-family:var(--font-body);font-weight:800;font-size:11.5px;letter-spacing:.12em}
+    .slide{
+        background:var(--ink);border-radius:var(--radius-xl);
+        border:1px solid var(--line-d);box-shadow:none;
+    }
+    .slide::before{
+        background-image:
+            radial-gradient(40% 50% at 92% 0%, rgba(91,43,224,.22), transparent 70%),
+            radial-gradient(40% 50% at 0% 100%, rgba(214,242,59,.06), transparent 70%);
+        background-size:auto;background-position:0 0;
+    }
+    .slide::after{display:none!important}
+
+    /* --- «бумажные» слайды (чередование как секции на сайте) --- */
+    .slide.s-light{
+        background-color:var(--paper);color:var(--ink);border-color:transparent;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .slide.s-light::before{background-image:none}
+
+    /* --- типографика --- */
+    .s-title,.agenda-q{
+        font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+        letter-spacing:-.005em;line-height:.98;font-size:clamp(2.1rem,5.2vw,4.6rem);
+    }
+    .s-title .accent{color:var(--ink)}
+    /* лаймовый «скотч» с рваными краями */
+    .s-title .accent,.s-title .stroke,.tape{
+        position:relative;display:inline-block;color:var(--ink);padding:0 .14em;margin:.04em -.04em;z-index:0;
+        -webkit-text-stroke:0;
+    }
+    .s-title .accent::before,.s-title .stroke::before,.tape::before{
+        content:'';position:absolute;z-index:-1;inset:.06em -.08em -.02em -.1em;
+        background:var(--lime);transform:rotate(-1.2deg);
+        clip-path:polygon(0 8%,3% 0,22% 5%,41% 1%,63% 6%,84% 0,100% 4%,99% 40%,100% 92%,82% 100%,61% 95%,38% 100%,17% 96%,2% 100%,1% 55%);
+    }
+    .s-title .stroke{color:#fff}
+    .s-title .stroke::before{background:var(--violet);transform:rotate(1deg)}
+    .s-sub{font-family:var(--font-body);font-weight:500;color:var(--muted-d);font-size:clamp(.95rem,1.35vw,1.2rem)}
+    .s-light .s-sub{color:var(--muted-l)}
+
+    /* номер слайда: лаймовый бейдж + фиолетовый «стикер», как на сайте */
+    .s-num{display:inline-flex;align-items:center;gap:12px;letter-spacing:0;margin-bottom:clamp(14px,2.2vh,24px)}
+    .s-num .num{
+        display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 7px;
+        background:var(--lime);color:var(--ink);font-family:var(--font-body);font-size:12px;font-weight:800;
+    }
+    .s-num .s-tag,.s-kicker{
+        display:inline-block;background:var(--violet);color:#fff!important;border-radius:0;
+        font-family:var(--font-body);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        padding:6px 12px;transform:rotate(-2deg);
+    }
+    .s-kicker{margin-bottom:22px}
+    .s-kicker.liquid-glass{background:var(--violet)!important;backdrop-filter:none!important;box-shadow:none!important}
+    .s-kicker.liquid-glass::before{display:none}
+
+    /* --- карточки: без «стекла», плоские как bento на сайте --- */
+    .liquid-glass{
+        background:var(--ink-2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+        border:1px solid var(--line-d)!important;box-shadow:none!important;
+        transition:border-color .25s,transform .25s;
+    }
+    .liquid-glass::before{display:none}
+    .info-card.liquid-glass:hover,.stat-card.liquid-glass:hover,.review-card:hover,.grad-card:hover,.pay-card:hover{border-color:rgba(214,242,59,.5)!important}
+    .s-light .liquid-glass{background:var(--paper-2)!important;border-color:var(--line-l)!important;color:var(--ink)!important}
+    .s-light .liquid-glass:hover{border-color:rgba(91,43,224,.45)!important}
+
+    .ic-title,.tool-nm,.pay-name,.stat-label{font-family:var(--font-display);font-weight:600;letter-spacing:.005em;text-transform:uppercase}
+    .ic-title{font-size:clamp(1.05rem,1.55vw,1.4rem);line-height:1.05}
+    .ic-desc,.tool-ds,.pay-desc,.stat-desc,.grad-role,.review-role{color:var(--muted-d)}
+    .s-light .ic-desc,.s-light .tool-ds,.s-light .pay-desc,.s-light .stat-desc,.s-light .grad-role,.s-light .review-role{color:var(--muted-l)}
+    .ic-num{color:var(--violet);font-weight:800}
+    .s-light .ic-num{color:var(--violet)}
+    .dark .ic-num{color:var(--lime)}
+    .ic-list li{color:#C9C4BC}
+    .ic-list li::before{content:'';width:7px;height:7px;background:var(--lime);margin-top:.45em}
+    .s-light .ic-list li{color:var(--muted-l)}
+    .s-light .ic-list li::before{background:var(--violet)}
+
+    /* иконки-эмодзи: квадратные плашки */
+    .ic-icon,.oc-icon{border-radius:8px;background:rgba(91,43,224,.18);border:1px solid rgba(91,43,224,.4)}
+    .s-light .ic-icon,.s-light .oc-icon{background:#fff;border-color:var(--line-l)}
+    .ic-icon.logo-tile{background:#fff;border-color:#fff}
+
+    .ic-foot{border-radius:0;background:var(--lime);font-family:var(--font-body)}
+    .ic-result{border-radius:8px;background:rgba(214,242,59,.08);border-color:rgba(214,242,59,.25)}
+    .s-light .ic-result{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+
+    /* цифры */
+    .stat-val,.salary-amt,.price-base,.pay-disc,.sp-stat-v,.cta-meta b{
+        font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;
+    }
+    .stat-val{color:var(--lime);font-size:clamp(2.4rem,5.4vw,4.6rem)}
+    .s-light .stat-val{color:var(--ink)}
+    .s-light .stat-card:nth-child(3n+1) .stat-val{color:var(--violet)}
+    .pay-disc{color:var(--lime)}
+    .s-light .pay-disc{color:var(--violet)}
+
+    /* чипы / теги */
+    .chip,.tag,.speaker-tech span,.agenda-flow span,.dash-cap,.speaker-float{
+        border-radius:999px!important;font-family:var(--font-body);
+    }
+    .chip.liquid-glass,.tag.liquid-glass{background:rgba(10,9,13,.45)!important;border:1px solid rgba(255,255,255,.2)!important}
+    .chip.liquid-glass:hover{background:var(--lime)!important;color:var(--ink)!important;border-color:var(--lime)!important}
+    .s-light .chip.liquid-glass{background:var(--paper-2)!important;border-color:var(--line-l)!important}
+
+    /* шаги — квадратные лаймовые номера */
+    .steps li{color:#D4CFD9}
+    .steps li b{color:var(--lime)}
+    .steps li::before{border-radius:0;font-family:var(--font-body);font-weight:800}
+
+    /* код и таблицы */
+    .code-card{border-radius:var(--radius);background:#0D0C11;border-color:var(--line-d)}
+    .code-bar{background:var(--ink-3)}
+    .data-wrap,.chart-card{border-radius:var(--radius);background:var(--ink-2);border-color:var(--line-d)}
+    .data-table th{background:rgba(214,242,59,.08)}
+    .bar-fill{border-radius:3px 3px 0 0;background:var(--lime)}
+    .bar:nth-child(even) .bar-fill{background:var(--violet)}
+    .insight{border-radius:8px;background:var(--violet-deep);border-color:rgba(91,43,224,.6)}
+    .insight b{color:var(--lime)}
+    .market-quote{border-radius:8px;background:var(--violet-deep)!important;border:none!important;border-left:4px solid var(--lime)!important}
+    .dash-card{border-radius:var(--radius)}
+    .dash-badge{border-radius:0;transform:rotate(-2deg)}
+
+    /* lead text */
+    .lead-quote{color:#D4CFD9;font-weight:500}
+    .lead-quote b{color:var(--ink);background:var(--lime);padding:0 .2em}
+    .s-light .lead-quote{color:var(--ink)}
+    .s-light .lead-quote b{background:var(--lime)}
+
+    /* зарплаты / цены — акцентная карточка фиолетовая */
+    .salary-card.primary,.price-card.primary{background:var(--violet)!important;color:#fff}
+    .salary-card.primary .salary-tag,.price-card.primary .price-badge{background:var(--lime);color:var(--ink)}
+    .salary-tag{border-radius:0;transform:rotate(-2deg);font-family:var(--font-body)}
+    .s-light .salary-tag{background:var(--ink);color:var(--cream)}
+    .price-badge{border-radius:0;transform:rotate(2deg)}
+    .price-tier{color:var(--violet);font-family:var(--font-body)}
+    .price-card.primary .price-tier,.price-card.primary .price-sub,.price-card.primary .price-rows-tag{color:rgba(255,255,255,.7)}
+    .price-card.primary .price-row{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+    .price-card.primary .price-off{color:var(--lime)}
+    .price-row{border-radius:6px}
+    .s-light .price-row{background:#fff;border-color:var(--line-l)}
+    .s-light .price-off{color:var(--violet)}
+    .price-note{border-radius:6px;background:var(--lime)}
+    .s-light .price-note{background:var(--ink);color:var(--cream)}
+    .s-light .price-note b{color:var(--lime)}
+
+    /* отзывы / выпускники */
+    .review-stars{color:var(--lime)}
+    .s-light .review-stars{color:var(--violet)}
+    .review-text{color:#D4CFD9}
+    .s-light .review-text{color:var(--ink)}
+    .review-ava,.grad-ava{border-radius:0;background:var(--lime);color:var(--ink);font-family:var(--font-display)}
+    .grad-income{border-radius:0;background:var(--violet);border:none;color:#fff}
+
+    /* спикер */
+    .speaker-photo{border-radius:var(--radius)}
+    .speaker-role{color:var(--lime)}
+    .sp-stat-v{color:var(--lime)}
+
+    /* =================== ФОТО-ФОНЫ (Higgsfield) =================== */
+    .slide-photo{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+    .slide-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    @media(prefers-reduced-motion:no-preference){
+        .slide.active .slide-photo img{animation:photoZoom 16s ease-in-out infinite alternate}
+    }
+    @keyframes photoZoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+    .slide-photo::after{content:'';position:absolute;inset:0}
+    .slide-photo.fade-hero::after{
+        background:
+            linear-gradient(90deg,rgba(10,9,13,.94) 0%,rgba(10,9,13,.7) 34%,rgba(10,9,13,0) 64%),
+            linear-gradient(0deg,rgba(10,9,13,.85) 0%,rgba(10,9,13,0) 30%);
+    }
+    .slide-photo.fade-course::after{
+        background:
+            linear-gradient(180deg,rgba(10,9,13,.92) 0%,rgba(10,9,13,.55) 36%,rgba(10,9,13,.35) 55%,rgba(10,9,13,.9) 100%);
+    }
+    .slide-photo.fade-cta{left:46%}
+    .slide-photo.fade-cta::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(10,9,13,.4) 30%,transparent 60%)}
+
+    /* =================== ТИТУЛ =================== */
+    .slide-3d{display:none}
+    .title-slide::before{display:none}
+    .title-slide .slide-inner{max-width:min(760px,62%)}
+    .title-slide .s-title{font-size:clamp(2.6rem,5.4vw,5.4rem);margin-bottom:6px}
+    .title-slide .s-title .accent{white-space:nowrap}
+    .title-logo{position:absolute;top:0;left:0;height:clamp(28px,4vh,42px);width:auto}
+    .title-tags .tag.liquid-glass{background:rgba(10,9,13,.45)!important;backdrop-filter:blur(10px)!important;border-color:rgba(255,255,255,.2)!important;font-weight:700;text-transform:none;letter-spacing:0}
+    .title-question{
+        background:none;box-shadow:none;color:#D4CFD9;padding:0;border-radius:0;
+        font-weight:500;font-size:clamp(.95rem,1.35vw,1.2rem);max-width:520px;
+    }
+    .title-foot{gap:0}
+    .title-foot .scribble{display:none}
+    .title-foot .tag.liquid-glass,.hero-point{
+        display:flex;align-items:center;gap:9px;background:none!important;border:none!important;border-radius:0!important;
+        padding:0 18px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#B3AEBC!important;
+    }
+    .title-foot .tag.liquid-glass::after{display:none}
+    .title-foot .tag.liquid-glass:before,.hero-point::before{content:'';display:block!important;position:static;width:7px;height:7px;padding:0;background:var(--lime);-webkit-mask:none;mask:none;border-radius:0}
+
+    /* =================== Q&A =================== */
+    .qa-marks span{font-family:var(--font-display);color:rgba(91,43,224,.16)}
+    .s-light .qa-marks span:nth-child(even){color:rgba(214,242,59,.55)}
+
+    /* =================== ФИНАЛ / CTA =================== */
+    .thanks-slide,.cta-slide{background:var(--ink)}
+    .thanks-slide .slide-inner{align-items:flex-start;text-align:left;max-width:min(640px,52%)}
+    .thanks-slide .s-title{color:var(--cream);font-size:clamp(2.6rem,5.6vw,5rem)}
+    .cta-slide .s-title .stroke{-webkit-text-stroke:0;color:var(--ink)}
+    .cta-slide .s-title .stroke::before{background:var(--lime)}
+    .cta-logo{height:clamp(34px,5vh,52px);margin-bottom:clamp(18px,3vh,30px)}
+    .cta-sub{color:#C9C4BC;margin:clamp(14px,2.4vh,24px) 0 clamp(20px,3vh,30px)}
+    .cta-btn{
+        background:var(--lime);color:var(--ink);border-radius:6px;font-family:var(--font-body);font-weight:700;
+        text-transform:none;letter-spacing:0;font-size:clamp(.95rem,1.2vw,1.1rem);padding:18px 28px;margin-top:0;
+    }
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(214,242,59,.25)}
+    .qa-slide .cta-btn{margin-top:18px}
+    .cta-meta{justify-content:flex-start;gap:0;flex-wrap:nowrap;margin-top:clamp(26px,4vh,40px)}
+    .cta-meta div{color:var(--cream);padding:0 clamp(12px,1.4vw,22px);border-left:1px solid var(--line-d);white-space:nowrap}
+    .cta-meta div:first-child{padding-left:0;border-left:none}
+    .cta-meta b{color:var(--lime);font-size:clamp(1.5rem,2.6vw,2.3rem)}
+    .cta-meta span{color:var(--muted-d);opacity:1;font-size:11px;letter-spacing:.08em}
+
+    /* =================== КОНТРОЛЫ =================== */
+    .progress{background:var(--lime);height:3px}
+    .nav-btn{background:var(--ink-3);color:var(--cream);border:1px solid rgba(255,255,255,.18);border-radius:6px;box-shadow:none}
+    .nav-btn:hover{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-2px);box-shadow:none}
+    .counter{white-space:nowrap;background:var(--ink-3);border:1px solid rgba(255,255,255,.18);border-radius:6px;color:var(--cream);font-family:var(--font-body)}
+    .counter .cur{color:var(--lime)}
+    .dot{background:rgba(255,255,255,.22);border-radius:0;width:8px;height:8px}
+    .dot.active{background:var(--lime);transform:scale(1.25)}
+    .dot:hover{background:rgba(255,255,255,.6)}
+    .fs-btn,.lang-sw{background:var(--ink-3);border:1px solid rgba(255,255,255,.14);border-radius:6px;color:var(--cream)}
+    .lang-sw a{border-radius:4px;color:var(--muted-d)}
+    .lang-sw a.active{background:var(--lime);color:var(--ink)}
+    .hint{color:var(--muted-d)}
+    .hint kbd{background:var(--ink-3);color:var(--lime);border:1px solid var(--line-d);border-radius:4px}
+
+    @media(max-width:860px){
+        .title-slide .slide-inner,.thanks-slide .slide-inner{max-width:100%}
+        .slide-photo.fade-cta{left:0;opacity:.35}
+        .title-logo{position:static;margin-bottom:18px;align-self:flex-start}
+        .title-foot{display:none}
+    }
 </style>
 </head>
 <body>
@@ -516,7 +783,7 @@
     <div class="stage" id="stage">
         <!-- 1. TITLE -->
         <section class="slide title-slide" data-name="Kirish">
-            <div class="slide-3d"><canvas id="hero-3d"></canvas></div>
+            <div class="slide-photo fade-hero"><img src="../assets/deck/deck-hero.jpg" alt="" fetchpriority="high"></div>
             <div class="slide-inner">
                 <span class="s-kicker liquid-glass reveal">🎓 Bepul ochiq dars · INTERNO School</span>
                 <h1 class="s-title reveal">DATA ANALITIKADA<br><span class="accent">TEZKOR START</span></h1>
@@ -533,7 +800,7 @@
         </section>
 
         <!-- 2. ABOUT SCHOOL -->
-        <section class="slide" data-name="INTERNO">
+        <section class="slide s-light" data-name="INTERNO">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 02 <span class="br">]</span></div>
@@ -565,7 +832,7 @@
         </section>
 
         <!-- 4. INTERNO IN NUMBERS -->
-        <section class="slide" data-name="Raqamlar">
+        <section class="slide s-light" data-name="Raqamlar">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 04 <span class="br">]</span></div>
@@ -607,7 +874,7 @@
         </section>
 
         <!-- 6. WHY IN DEMAND -->
-        <section class="slide" data-name="Nega talab">
+        <section class="slide s-light" data-name="Nega talab">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 06 <span class="br">]</span></div>
@@ -673,7 +940,7 @@
         </section>
 
         <!-- 9. WHERE NEEDED (industries) -->
-        <section class="slide" data-name="Sohalar">
+        <section class="slide s-light" data-name="Sohalar">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 09 <span class="br">]</span></div>
@@ -778,7 +1045,7 @@
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 13 <span class="br">]</span></div>
-                    <h2 class="s-title reveal">VOSI<span class="stroke">TALAR</span></h2>
+                    <h2 class="s-title reveal"><span class="stroke">VOSITALAR</span></h2>
                     <p class="s-sub reveal">Bozordagi eng dolzarb texnologiyalar — barchasi kursda amaliy tarzda.</p>
                 </div>
                 <div class="card-grid g5 stg">
@@ -797,7 +1064,7 @@
         </section>
 
         <!-- 14. SKILLS -->
-        <section class="slide" data-name="Ko'nikmalar">
+        <section class="slide s-light" data-name="Ko'nikmalar">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 14 <span class="br">]</span></div>
@@ -862,7 +1129,7 @@
         </section>
 
         <!-- 16. SOFT SKILLS -->
-        <section class="slide" data-name="Soft skills">
+        <section class="slide s-light" data-name="Soft skills">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 16 <span class="br">]</span></div>
@@ -880,6 +1147,7 @@
 
         <!-- 17. COURSE -->
         <section class="slide" data-name="Kurs">
+            <div class="slide-photo fade-course"><img src="../assets/deck/deck-class.jpg" alt="" loading="lazy"></div>
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 17 <span class="br">]</span></div>
@@ -896,7 +1164,7 @@
         </section>
 
         <!-- 18. CURRICULUM -->
-        <section class="slide" data-name="Dastur">
+        <section class="slide s-light" data-name="Dastur">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 18 <span class="br">]</span></div>
@@ -972,7 +1240,7 @@
         </section>
 
         <!-- 21. OUTCOMES -->
-        <section class="slide" data-name="Natijalar">
+        <section class="slide s-light" data-name="Natijalar">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 21 <span class="br">]</span></div>
@@ -1008,7 +1276,7 @@
         </section>
 
         <!-- 23. SALARY -->
-        <section class="slide" data-name="Maosh">
+        <section class="slide s-light" data-name="Maosh">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 23 <span class="br">]</span></div>
@@ -1041,7 +1309,7 @@
         </section>
 
         <!-- 25. REVIEWS -->
-        <section class="slide" data-name="Fikrlar">
+        <section class="slide s-light" data-name="Fikrlar">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 25 <span class="br">]</span></div>
@@ -1078,7 +1346,7 @@
         </section>
 
         <!-- 27. PRICING -->
-        <section class="slide" data-name="Narx">
+        <section class="slide s-light" data-name="Narx">
             <div class="slide-inner">
                 <div class="body-head">
                     <div class="s-num reveal"><span class="br">[</span> 27 <span class="br">]</span></div>
@@ -1133,7 +1401,7 @@
         </section>
 
         <!-- 29. Q&A -->
-        <section class="slide qa-slide" data-name="Savol-javob">
+        <section class="slide qa-slide s-light" data-name="Savol-javob">
             <div class="qa-marks"><span>?</span><span>?</span><span>?</span><span>?</span></div>
             <div class="slide-inner">
                 <div class="body-head" style="text-align:center">
@@ -1146,8 +1414,9 @@
 
         <!-- 30. THANK YOU / CTA -->
         <section class="slide thanks-slide cta-slide" data-name="Rahmat">
+            <div class="slide-photo fade-cta"><img src="../assets/deck/deck-cta.jpg" alt="" loading="lazy"></div>
             <div class="slide-inner">
-                <a class="cta-logo reveal" href="../"><img src="/logo.svg" alt="INTERNO School"></a>
+                <a class="cta-logo reveal" href="../"><img src="../assets/logo.svg" alt="INTERNO School"></a>
                 <h2 class="s-title reveal">E'TIBORINGIZ <span class="stroke">UCHUN</span> RAHMAT!</h2>
                 <p class="cta-sub reveal">Bepul ochiq darsda ko'rishguncha. Data Analyst bo'lish yo'lini bugun boshlang.</p>
                 <a href="../#register" class="cta-btn reveal" id="cta-register">Kursga yozilish <span>&rarr;</span></a>
@@ -1207,7 +1476,7 @@
     // auto-number the [ NN ] badges from slide position (keeps them correct after edits)
     slides.forEach((s,i)=>{
         const n = s.querySelector('.s-num');
-        if (n) n.innerHTML = '<span class="br">[</span> ' + String(i+1).padStart(2,'0') + ' <span class="br">]</span>';
+        if (n) n.innerHTML = '<span class="num">' + String(i+1).padStart(2,'0') + '</span>' + (s.dataset.name ? '<span class="s-tag">' + s.dataset.name + '</span>' : '');
     });
 
     function render(){
@@ -1276,94 +1545,6 @@
 })();
 </script>
 
-<!-- ====================== HERO 3D (chrome objects, title slide) ====================== -->
-<script type="module">
-const heroCanvas = document.getElementById('hero-3d');
-if (heroCanvas && window.innerWidth > 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const THREE = await import('three');
-    const renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    function size(){ renderer.setSize(heroCanvas.clientWidth, heroCanvas.clientHeight); }
-    size();
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, heroCanvas.clientWidth / heroCanvas.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 7);
-
-    // chrome studio environment with lime accent
-    const envScene = new THREE.Scene();
-    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: 0x151515, side: THREE.BackSide })));
-    const mk=(w,h,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);m.lookAt(0,0,0);envScene.add(m);};
-    mk(10,8,0xd6ff3c,6,4,-3); mk(8,8,0x6a7a8a,-6,1,3); mk(5,5,0xffffff,0,7,1); mk(5,3,0xaacc00,-3,-2,-5);
-    const ground=new THREE.Mesh(new THREE.PlaneGeometry(15,15),new THREE.MeshBasicMaterial({color:0x2a2a2a}));ground.position.set(0,-6,0);ground.rotation.x=-Math.PI/2;envScene.add(ground);
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(envScene, 0.015).texture;
-    pmrem.dispose();
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-    const key = new THREE.DirectionalLight(0xfffff0, 2); key.position.set(3,5,4); scene.add(key);
-    const accent = new THREE.PointLight(0xd6ff3c, 4, 20); accent.position.set(-3,3,4); scene.add(accent);
-    const rim = new THREE.PointLight(0xffffff, 2, 15); rim.position.set(4,-2,-3); scene.add(rim);
-
-    function chrome(tint, opts={}){
-        return new THREE.MeshPhysicalMaterial({ color: tint||0xffffff, metalness:1.0, roughness: opts.rough??0.05, envMapIntensity: opts.env||2.2, clearcoat:1.0, clearcoatRoughness:0.02, reflectivity:1.0 });
-    }
-    const objects=[];
-
-    // rounded lime cube
-    const cubeGeo = new THREE.BoxGeometry(1.4,1.4,1.4,10,10,10);
-    const pa = cubeGeo.attributes.position;
-    for(let i=0;i<pa.count;i++){const v=new THREE.Vector3(pa.getX(i),pa.getY(i),pa.getZ(i));const o=v.clone();v.normalize().multiplyScalar(1.2);v.lerp(o,0.5);pa.setXYZ(i,v.x,v.y,v.z);}
-    cubeGeo.computeVertexNormals();
-    const cube = new THREE.Mesh(cubeGeo, chrome(0xd6ff3c,{rough:0.12}));
-    cube.position.set(-1.6,0.8,0.3); cube.rotation.set(0.3,0.4,0.2); scene.add(cube);
-    objects.push({m:cube,rs:0.25,bx:-1.6,by:0.8,bz:0.3,fa:0.18,i:0});
-
-    const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.8,0.25,200,32,2,3), chrome(0xf5f5f5,{rough:0.04}));
-    knot.position.set(0.7,0.2,0); scene.add(knot);
-    objects.push({m:knot,rs:0.4,bx:0.7,by:0.2,bz:0,fa:0.2,i:1});
-
-    const sph = new THREE.Mesh(new THREE.SphereGeometry(0.52,48,48), chrome(0xffffff,{rough:0.02}));
-    sph.position.set(2.0,-0.7,0.8); scene.add(sph);
-    objects.push({m:sph,rs:0.15,bx:2.0,by:-0.7,bz:0.8,fa:0.22,i:2});
-
-    const oct = new THREE.Mesh(new THREE.OctahedronGeometry(0.4,0), chrome(0xd6ff3c,{rough:0.08,env:2.5}));
-    oct.position.set(1.5,1.3,0.5); oct.rotation.set(0.3,0.5,0); scene.add(oct);
-    objects.push({m:oct,rs:0.5,bx:1.5,by:1.3,bz:0.5,fa:0.15,i:3});
-
-    const torus = new THREE.Mesh(new THREE.TorusGeometry(0.48,0.16,40,80), chrome(0xffffff,{rough:0.06}));
-    torus.position.set(-0.7,-1.2,0.6); torus.rotation.set(Math.PI/3,0.3,0.5); scene.add(torus);
-    objects.push({m:torus,rs:0.3,bx:-0.7,by:-1.2,bz:0.6,fa:0.2,i:4});
-
-    let mx=0,my=0;
-    window.addEventListener('mousemove',(e)=>{ mx=(e.clientX/window.innerWidth-0.5); my=(e.clientY/window.innerHeight-0.5); });
-
-    const clock = new THREE.Clock();
-    function animate(){
-        const t = clock.getElapsedTime();
-        objects.forEach(o=>{
-            o.m.rotation.x += o.rs*0.008;
-            o.m.rotation.y += o.rs*0.011;
-            o.m.position.y = o.by + Math.sin(t*0.8 + o.i)*o.fa;
-        });
-        camera.position.x += (mx*1.4 - camera.position.x)*0.05;
-        camera.position.y += (-my*1.0 - camera.position.y)*0.05;
-        camera.lookAt(0,0,0);
-        renderer.render(scene,camera);
-        requestAnimationFrame(animate);
-    }
-    requestAnimationFrame(animate);
-
-    window.addEventListener('resize', ()=>{
-        camera.aspect = heroCanvas.clientWidth / heroCanvas.clientHeight;
-        camera.updateProjectionMatrix();
-        size();
-    });
-}
-</script>
 
 <!-- track CTA click (reuses parent landing's tracker if present) -->
 <script>
